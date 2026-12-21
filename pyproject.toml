@@ -36,6 +36,8 @@ dependencies = [
     "torch",
     "torchvision>=0.23",
     "lomatch>=1.2",
+    "huggingface_hub",
+    "safetensors",
 ]
 
 [project.optional-dependencies]

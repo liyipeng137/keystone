@@ -65,7 +65,18 @@ keystone-models install pi3x dvlt    # pi3x, dvlt, vggt_omega, vggt_mu, solv3r, 
 keystone-models list                 # which models are installed
 ```
 
-All weights download on first use, except VGGT-Ω: request access on its
+This fork checks the Torch Hub cache for MegaLoc code and the Hugging Face cache
+for its weights. It loads cached files offline and downloads missing files on demand.
+A missing checkpoint temporarily enables Hub access during MegaLoc loading, even
+when `HF_HUB_OFFLINE=1`. For disconnected machines, pre-load both caches with the
+same cache directories used at runtime.
+
+```bash
+python -m pip install huggingface_hub safetensors
+python -c "import torch; torch.hub.load('gmberton/MegaLoc:main', 'get_trained_model', trust_repo=True)"
+```
+
+For VGGT-Ω, request access on its
 [model page](https://huggingface.co/facebook/VGGT-Omega) and save `vggt_omega_1b_512.pt` in `checkpoints/`
 (relative to the folder you run from). DVLT needs open3d, whose pip wheels need glibc 2.31 or newer; on older
 systems (RHEL 8, for example) `keystone-models` stops with a hint to install it with
