@@ -59,7 +59,7 @@ class RefinementOptions:
     max_angle_error: float = 2.0  # Degrees, between a viewing ray and its triangulated point.
     max_reprojection_error: float = 4.0  # Pixels, for track completion, merging and filtering.
     min_triangulation_angle: float = 1.5  # Degrees.
-    num_threads: int | None = None  # For the verification; None: all available cores.
+    num_threads: int | None = 16  # Match verification workers. None uses all available cores.
 
     def __post_init__(self):
         sharing = self.camera_sharing

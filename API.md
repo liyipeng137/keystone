@@ -267,7 +267,7 @@ are converted to the type of the option. `keystone --print-config` prints all op
 | `max_angle_error` | `2.0` | degrees between a viewing ray and its triangulated point |
 | `max_reprojection_error` | `4.0` | pixels, for track completion, merging and filtering |
 | `min_triangulation_angle` | `1.5` | degrees |
-| `num_threads` | `None` | threads of the verification; `None`: all cores |
+| `num_threads` | `16` | maximum threads for match verification. Set to `None` to use all available cores |
 
 ### Matching options
 
@@ -312,6 +312,7 @@ the cameras and matches are reused when the command runs again.
 | `--fixed-intrinsics` | keep the intrinsics of the COLMAP model in `--init` fixed |
 | `--preset` | `photos` (default) or `video` |
 | `--backend` | where the refinement runs: `auto` (default; the GPU when there is one), `cpu` or `gpu` |
+| `--num_threads`, `--num-threads` | maximum threads for match verification (default 16) |
 | `--matcher` | `loma` (default) or `vismatch:<name>` |
 | `--layout` | how more than 60 images are split into feed-forward chunks: `retrieval`, `sequence` or `sessions` |
 | `--config` | a YAML, TOML or JSON file with options |

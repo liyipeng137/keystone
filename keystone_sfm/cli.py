@@ -36,8 +36,8 @@ def build_config(args):
             raise SystemExit(f"--set expects section.key=value, got {item!r}")
         updates.setdefault(section, {})[name] = parse_value(value)
     shortcuts = dict(camera_model=("refinement", args.camera_model), camera_sharing=("refinement", args.camera_sharing),
-                     backend=("refinement", args.backend), matcher=("matching", args.matcher),
-                     layout=("chunking", args.layout))
+                     backend=("refinement", args.backend), num_threads=("refinement", args.num_threads),
+                     matcher=("matching", args.matcher), layout=("chunking", args.layout))
     for key, (section, value) in shortcuts.items():
         if value is not None:
             updates.setdefault(section, {})[key] = parse_value(value) if key == "camera_sharing" else value
@@ -60,6 +60,8 @@ def main(argv=None):
                         help="Keep the intrinsics of the COLMAP model in --init fixed")
     parser.add_argument("--backend", choices=["auto", "cpu", "gpu"],
                         help="Where the refinement rounds run (default auto: the GPU when CUDA is available)")
+    parser.add_argument("--num_threads", "--num-threads", type=int,
+                        help="Maximum number of threads for match verification (default 16)")
     parser.add_argument("--matcher", help="loma or vismatch:<name>")
     parser.add_argument("--layout", help="Chunk layout for more than chunk_size images: retrieval, sequence, sessions")
     parser.add_argument("--set", action="append", metavar="SECTION.KEY=VALUE",
@@ -68,6 +70,8 @@ def main(argv=None):
     parser.add_argument("--print-config", action="store_true", help="Print the options (with --config, --preset "
                         "and the overrides applied) as YAML and exit")
     args = parser.parse_args(argv)
+    if args.num_threads is not None and args.num_threads < 1:
+        parser.error("--num_threads must be a positive integer")
     config = build_config(args)
     if args.print_config:
         sys.stdout.write(to_yaml(config.to_dict()))
